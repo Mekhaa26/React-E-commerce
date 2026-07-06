@@ -1,0 +1,273 @@
+:root{
+    --main_color: #0090f0;
+    --p_color: #7b7b7b;
+    --bg_color: #F3F3F3;
+    --white_color: #fff;
+    --color_heading: #253237;
+    --border_color: #d6d6d6d5;
+}
+
+.checkout{
+    margin: 50px 0;
+    padding: 0 15px; /* 💡 أضفنا padding خفيف عشان على الموبايل ميبقاش لازق في الشاشة */
+}
+
+.checkout .ordersummary{
+    width: 45%; /* العرض الأصلي الممتاز للشاشات الكبيرة */
+    padding: 0 20px;
+    border: 1px solid var(--border_color);
+    box-shadow: 0px 8px 10px #c0bfbf44;
+    border-radius: 5px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.checkout .ordersummary h1{
+    border-bottom: 1px solid var(--border_color);
+    padding: 20px 0;
+    margin-bottom: 20px;
+    color: var(--main_color);
+}
+
+.checkout .items{
+    height: 350px;
+    overflow-y: auto;
+    padding-right: 5px; /* مسافة بسيطة عشان الـ Scrollbar ميتداخلش مع محتوى الكارت */
+}
+
+.checkout .items .item_cart{
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 125px; /* 💡 غيرناها من height لـ min-height عشان لو الكلام سطرين في الموبايل الديف يتمدد تلقائياً بدون مشاكل */
+    border-bottom: 1px solid var(--border_color);
+    padding: 10px 0; /* مساحات متوازية فوق وتحت */
+}
+
+.checkout .items .item_cart:last-child{
+    border-bottom: 0;
+}
+
+.checkout .items .item_cart .image_name{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1; /* خليناه ياخد المساحة المتاحة عشان الزرار والـ Trash يفضلوا مضبوطين */
+}
+
+.checkout .items .item_cart img{
+    width: auto;
+    height: 80px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.checkout .items .item_cart .img_item{
+    width: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0; /* تمنع انضغاط الصورة في الشاشات الضيقة */
+}
+
+.checkout .items .item_cart h4{
+    margin-bottom: 10px;
+    font-weight: 500;
+    font-size: 16px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.checkout .items .item_cart .delete_item{
+    outline: none;
+    border: none;
+    background: transparent;
+    flex-shrink: 0;
+}
+
+.checkout .items .item_cart .delete_item svg{
+    font-size: 22px; /* تصغير طفيف عشان الموبايل والتابلت */
+    cursor: pointer;
+    fill: #e51a1a;
+    transition: 0.3s;
+}
+
+.checkout .items .item_cart .delete_item:hover svg{
+    transform: scale(1.1);
+}
+
+.checkout .items .item_cart .quantity_control{
+    display: flex;
+    align-items: center;
+    margin-top: 5px;
+    gap: 5px;
+}
+
+.checkout .items .item_cart .quantity_control .quantity{
+    font-size: 16px;
+    min-width: 35px;
+    height: 27px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg_color);
+    border: 1px solid var(--border_color);
+}
+
+.checkout .items .item_cart .quantity_control button{
+    width: 27px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    border-radius: 2px;
+    border: 1px solid var(--border_color);
+    background-color: var(--white_color);
+}
+
+.checkout .bottom_summary{
+    border-top: 1px solid var(--border_color);
+    padding-top: 25px;
+}
+
+.checkout .bottom_summary .shop_table{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.checkout .bottom_summary .shop_table p{
+    font-size: 20px;
+    color: var(--color_heading);
+    text-transform: capitalize;
+}
+
+.checkout .bottom_summary .shop_table .total_checkout{
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.checkout .bottom_summary .button_div{
+    border-top: 1px solid var(--border_color);
+    padding: 30px 0;
+}
+
+.checkout .bottom_summary .button_div button{
+    width: 100%;
+    background: var(--main_color);
+    color: var(--white_color);
+    border: 2px solid var(--main_color);
+    padding: 15px 0;
+    outline: none;
+    border-radius: 2px ;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+.checkout .bottom_summary .button_div button:hover{
+    background: transparent;
+    color: var(--main_color);
+}
+
+/* ==========================================================================
+   تعديل الموبايل والتابلت لتكون السلة مالية الشاشة بالظبط
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .checkout {
+        margin: 0; /* شيلنا الهوامش الخارجية تماماً */
+        padding: 0; /* شيلنا الحواف عشان تفرش بعرض الموبايل */
+    }
+    
+    .checkout .ordersummary {
+        width: 100%; /* واخدة عرض الشاشة كامل 100% */
+        max-width: 100%;
+        padding: 0 15px; /* مسافة داخلية صغيرة جداً عشان الكلام ميزنقش في حرف الشاشة */
+        border: none; /* شيلنا البوردر عشان تبان حتة واحدة مع الموبايل */
+        box-shadow: none; /* شيلنا الظل الملوش لزمة في الموبايل */
+        border-radius: 0; /* شيلنا الحواف الدائرية عشان تقفل مع شاشة الموبايل */
+    }
+
+    .checkout .ordersummary h1 {
+        font-size: 22px;
+        padding: 15px 0;
+        text-align: center; /* سنترنا العنوان عشان يبقى شكله أشيك كأنه تطبيق */
+    }
+}
+
+@media (max-width: 480px) {
+    .checkout .items {
+        height: calc(100vh - 280px); /* خليناها تاخد طول ذكي متناسق مع طول شاشة الموبايل */
+        min-height: 300px;
+    }
+
+    .checkout .items .item_cart {
+        gap: 12px;
+        padding: 15px 0;
+    }
+    
+    .checkout .items .item_cart .image_name {
+        gap: 12px;
+    }
+
+    .checkout .items .item_cart .img_item {
+        width: 80px; /* مقاس مثالي لصندوق الصورة على الموبايل */
+    }
+
+    .checkout .items .item_cart img {
+        height: 70px;
+    }
+
+    .checkout .items .item_cart h4 {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .checkout .items .item_cart .quantity_control button {
+        width: 30px; /* تكبير أزرار الزائد والناقص شوية عشان تناسب ضغطة الصباع */
+        height: 30px;
+        font-size: 16px;
+    }
+
+    .checkout .items .item_cart .quantity_control .quantity {
+        min-width: 35px;
+        height: 30px;
+        font-size: 15px;
+    }
+
+    .checkout .items .item_cart .delete_item svg {
+        font-size: 20px; /* حجم مناسب لأيقونة الحذف */
+    }
+
+    .checkout .bottom_summary {
+        padding-top: 15px;
+        position: sticky; /* تثبيت المجموع والزرار تحت في الشاشة لو المنتجات كتير */
+        bottom: 0;
+        background: var(--white_color);
+        z-index: 20;
+    }
+
+    .checkout .bottom_summary .shop_table p,
+    .checkout .bottom_summary .shop_table .total_checkout {
+        font-size: 18px;
+    }
+
+    .checkout .bottom_summary .button_div {
+        padding: 15px 0 25px 0; /* تظبيط مسافة زرار الشراء */
+    }
+
+    .checkout .bottom_summary .button_div button {
+        font-size: 16px;
+        padding: 14px 0;
+        border-radius: 4px; /* انحناء خفيف للشياكة */
+    }
+}
